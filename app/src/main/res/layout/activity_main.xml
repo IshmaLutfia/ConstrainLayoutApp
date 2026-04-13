@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_soft_pink">
+
+    <!-- Banner Atas -->
+    <TextView
+        android:id="@+id/titleEvent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/music_festival_title"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@color/pink_main"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="40dp"/>
+
+    <!-- Lokasi -->
+    <TextView
+        android:id="@+id/location"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/location_text"
+        android:textColor="@color/pink_main"
+        app:layout_constraintTop_toBottomOf="@id/titleEvent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="20dp"/>
+
+    <!-- Tanggal -->
+    <TextView
+        android:id="@+id/date"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/date_text"
+        android:textColor="@color/pink_main"
+        app:layout_constraintTop_toBottomOf="@id/location"
+        app:layout_constraintStart_toStartOf="@id/location"
+        android:layout_marginTop="8dp"/>
+
+    <!-- Harga -->
+    <TextView
+        android:id="@+id/price"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/price_text"
+        android:textColor="@color/pink_main"
+        app:layout_constraintTop_toBottomOf="@id/date"
+        app:layout_constraintStart_toStartOf="@id/location"
+        android:layout_marginTop="8dp"/>
+
+    <!-- Kartu Lineup (Menggunakan ConstraintLayout di dalamnya) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/lineupCard"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="24dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="4dp"
+        app:strokeWidth="1dp"
+        app:strokeColor="@color/pink_main"
+        app:cardBackgroundColor="@color/pink_highlight"
+        app:layout_constraintTop_toBottomOf="@id/price"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="20dp">
+
+            <!-- Section: Special Performance -->
+            <TextView
+                android:id="@+id/highlightLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/highlight_label"
+                android:textColor="@color/pink_main"
+                android:textSize="13sp"
+                android:textStyle="italic"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <TextView
+                android:id="@+id/specialLineup"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/special_performance_list"
+                android:textColor="@color/pink_dark"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:lineSpacingExtra="2dp"
+                android:layout_marginTop="8dp"
+                app:layout_constraintTop_toBottomOf="@id/highlightLabel"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <!-- Separator Line -->
+            <View
+                android:id="@+id/separator"
+                android:layout_width="100dp"
+                android:layout_height="1dp"
+                android:background="@color/pink_medium"
+                android:alpha="0.4"
+                android:layout_marginTop="16dp"
+                app:layout_constraintTop_toBottomOf="@id/specialLineup"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <!-- Section: Supporting Lineup -->
+            <TextView
+                android:id="@+id/supportingLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/supporting_label"
+                android:textColor="@color/pink_main"
+                android:textSize="12sp"
+                android:textStyle="italic"
+                android:layout_marginTop="16dp"
+                app:layout_constraintTop_toBottomOf="@id/separator"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <TextView
+                android:id="@+id/supportingLineup"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/supporting_list"
+                android:textColor="@color/pink_dark"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:lineSpacingExtra="2dp"
+                android:layout_marginTop="8dp"
+                app:layout_constraintTop_toBottomOf="@id/supportingLabel"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Tombol Beli -->
+    <Button
+        android:id="@+id/btnBuy"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginBottom="32dp"
+        android:text="@string/buy_ticket_text"
+        android:backgroundTint="@color/pink_main"
+        android:textColor="@color/white"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
